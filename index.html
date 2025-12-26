@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Computer Learning Hub</h1>
+                        <p class="tagline">Master Basics, Shortcuts & Fundamentals</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-topics">0</span>
+                        <span class="stat-label">Topics</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-shortcuts">0</span>
+                        <span class="stat-label">Shortcuts</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-book-open"></i> Learning Modules</h3>
+                    <div class="nav-list">
+                        <button class="nav-item active" data-module="basics">
+                            <i class="fas fa-desktop"></i>
+                            <span>Computer Basics</span>
+                            <span class="topic-count">15</span>
+                        </button>
+                        <button class="nav-item" data-module="shortcuts">
+                            <i class="fas fa-keyboard"></i>
+                            <span>Essential Shortcuts</span>
+                            <span class="topic-count">24</span>
+                        </button>
+                        <button class="nav-item" data-module="windows">
+                            <i class="fab fa-windows"></i>
+                            <span>Windows OS</span>
+                            <span class="topic-count">12</span>
+                        </button>
+                        <button class="nav-item" data-module="internet">
+                            <i class="fas fa-globe"></i>
+                            <span>Internet & Browser</span>
+                            <span class="topic-count">8</span>
+                        </button>
+                        <button class="nav-item" data-module="components">
+                            <i class="fas fa-microchip"></i>
+                            <span>Hardware Components</span>
+                            <span class="topic-count">10</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-star"></i> Quick Access</h3>
+                    <div class="quick-links">
+                        <a href="#" class="quick-link" data-topic="ipo-cycle">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>IPO Cycle</span>
+                        </a>
+                        <a href="#" class="quick-link" data-topic="memory-types">
+                            <i class="fas fa-memory"></i>
+                            <span>Memory Types</span>
+                        </a>
+                        <a href="#" class="quick-link" data-topic="essential-shortcuts">
+                            <i class="fas fa-bolt"></i>
+                            <span>Essential Shortcuts</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-line"></i> Your Progress</h3>
+                    <div class="progress-display">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <div class="progress-text">65% Complete</div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="progress-stat">
+                            <span class="stat-value">28</span>
+                            <span class="stat-label">Topics Viewed</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="stat-value">15</span>
+                            <span class="stat-label">Shortcuts Learned</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <div class="content-header">
+                    <h2 id="module-title">Computer Basics</h2>
+                    <p id="module-description">Fundamental concepts from beginner to advanced level</p>
+                    <div class="module-nav">
+                        <button class="nav-btn" id="prev-topic" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span class="topic-counter">
+                            Topic <span id="current-topic">1</span> of <span id="total-topics-count">15</span>
+                        </span>
+                        <button class="nav-btn" id="next-topic">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Display Area -->
+                <div class="content-display" id="content-display">
+                    <!-- Content will be dynamically loaded here -->
+                </div>
+
+                <!-- Shortcuts Section (Hidden by default) -->
+                <div class="shortcuts-section" id="shortcuts-section" style="display: none;">
+                    <div class="shortcuts-header">
+                        <h3><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h3>
+                        <div class="shortcut-filters">
+                            <button class="filter-btn active" data-level="all">All</button>
+                            <button class="filter-btn" data-level="beginner">Beginner</button>
+                            <button class="filter-btn" data-level="intermediate">Intermediate</button>
+                            <button class="filter-btn" data-level="advanced">Advanced</button>
+                        </div>
+                    </div>
+                    <div class="shortcuts-grid" id="shortcuts-container">
+                        <!-- Shortcuts will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Quick Reference -->
+            <aside class="reference-panel">
+                <div class="reference-card">
+                    <h3><i class="fas fa-info-circle"></i> Quick Reference</h3>
+                    <div class="reference-content" id="quick-reference">
+                        <div class="ref-item">
+                            <h4>Computer</h4>
+                            <p>Electronic device that processes data according to instructions.</p>
+                        </div>
+                        <div class="ref-item">
+                            <h4>Data vs Information</h4>
+                            <p>Data: Raw facts. Information: Processed data with meaning.</p>
+                        </div>
+                        <div class="ref-item">
+                            <h4>IPO Cycle</h4>
+                            <p>Input → Process → Output (Basic computer working principle)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reference-card">
+                    <h3><i class="fas fa-lightbulb"></i> Did You Know?</h3>
+                    <div class="tip-content" id="did-you-know">
+                        <p>The first computer mouse was made of wood in 1964 by Douglas Engelbart.</p>
+                    </div>
+                </div>
+
+                <div class="reference-card">
+                    <h3><i class="fas fa-history"></i> Recent Topics</h3>
+                    <div class="recent-topics" id="recent-topics">
+                        <div class="recent-topic">
+                            <i class="fas fa-book"></i>
+                            <span>What is a Computer?</span>
+                        </div>
+                        <div class="recent-topic">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>IPO Cycle</span>
+                        </div>
+                        <div class="recent-topic">
+                            <i class="fas fa-keyboard"></i>
+                            <span>Copy & Paste Shortcuts</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Computer Learning Hub</h4>
+                    <p>A comprehensive learning platform for computer basics and shortcuts.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Modules</h4>
+                    <ul>
+                        <li>Computer Basics</li>
+                        <li>Keyboard Shortcuts</li>
+                        <li>Windows OS</li>
+                        <li>Internet & Browser</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tips for Learning</h4>
+                    <p>Practice one new shortcut daily. Review basics regularly. Apply knowledge practically.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Computer Learning Hub • Designed for effective learning</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
